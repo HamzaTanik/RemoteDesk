@@ -1,0 +1,31 @@
+name: CI
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+    - uses: actions/checkout@v3
+
+    - name: Set up Rust
+      uses: actions-rs/toolchain@v1
+      with:
+        toolchain: stable
+
+    - name: Check signaling server
+      run: cargo check --manifest-path signaling/Cargo.toml --verbose
+
+    - name: Test signaling server
+      run: cargo test --manifest-path signaling/Cargo.toml --verbose
+
+    - name: Check client
+      run: cargo check --manifest-path client/Cargo.toml --verbose
+
+    - name: Test client
+      run: cargo test --manifest-path client/Cargo.toml --verbose

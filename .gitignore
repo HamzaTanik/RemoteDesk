@@ -1,0 +1,13 @@
+# Rust
+target/
+Cargo.lock
+
+# Node.js
+node_modules/
+dist/
+.npm/
+
+# General
+.DS_Store
+.env
+*.log
